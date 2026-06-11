@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: securerag_qdrant
+    ports:
+      - "6333:6333" # Cổng HTTP (Dùng để xem Dashboard trên trình duyệt)
+      - "6334:6334" # Cổng gRPC (Dùng cho C# giao tiếp siêu tốc)
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: always
+
+volumes:
+  qdrant_data:
